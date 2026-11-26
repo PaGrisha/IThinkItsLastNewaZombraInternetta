@@ -1,45 +1,43 @@
 package com.example.ithinkitslastnewazombrainternetta.ui
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.ithinkitslastnewazombrainternetta.R
+import com.example.ithinkitslastnewazombrainternetta.databinding.CardaItemeBinding
 
 class MyLovelyAdapter(
     private val items: List<String>,
     private val onItemClick: (String) -> Unit
 ) : RecyclerView.Adapter<MyLovelyAdapter.ViewHolder>() {
-    class ViewHolder(
-        view: View,
+     class ViewHolder(
+        val binding: CardaItemeBinding,
         private val onItemClick: (String) -> Unit,
         private val items: List<String>
-    ) : RecyclerView.ViewHolder(view) {
-        val textView2: TextView =
-            view.findViewById(R.id.textView2)
-
+    ) : RecyclerView.ViewHolder(binding.root) {
         init {
-            view.setOnClickListener {
+            binding.card.setOnClickListener {
                 val position = adapterPosition
                 if (position != RecyclerView.NO_POSITION) {
                     onItemClick(items[position])
                 }
+
+
             }
         }
     }
 
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(
-            R.layout.carda_iteme,
+        val binding = CardaItemeBinding.inflate(
+            LayoutInflater.from(parent.context),
             parent,
             false
         )
-        return ViewHolder(view, onItemClick, items)
+        return ViewHolder(binding, onItemClick, items)
     }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        viewHolder.textView2.text = items[position]
+        viewHolder.binding.textView2.text = items[position]
     }
 
     override fun getItemCount() = items.size

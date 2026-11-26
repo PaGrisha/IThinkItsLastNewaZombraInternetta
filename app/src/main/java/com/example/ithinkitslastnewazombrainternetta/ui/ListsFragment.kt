@@ -7,36 +7,35 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.ithinkitslastnewazombrainternetta.R
 import com.example.ithinkitslastnewazombrainternetta.data.model.remote.RetrofitClient
+import com.example.ithinkitslastnewazombrainternetta.databinding.FragmentListsBinding
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
-import java.io.IOException
 
 class ListsFragment : Fragment() {
-    private lateinit var recyclerView: RecyclerView
+    private var _binding: FragmentListsBinding? = null
+    private val binding get() = _binding!!
     private var customAdapter: MyLovelyAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_lists, container, false)
+    ): View {
+        _binding = FragmentListsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(
             view, savedInstanceState
         )
-        recyclerView = view.findViewById(R.id.recuclerView)
 //        recyclerView.layoutManager = GridLayoutManager(view.context, 2)
         customAdapter = MyLovelyAdapter(emptyList()) { itemName ->
             Log.d(
                 "RecyclerClick", "Clicked: $itemName"
             )
         }
-        recyclerView.adapter = customAdapter
+        binding.recuclerView.adapter = customAdapter
+
+
         //loadPlants()
         loadZombrs()
     }
@@ -67,7 +66,7 @@ class ListsFragment : Fragment() {
         customAdapter = MyLovelyAdapter(names) { itemName ->
             Log.d("RecyclerClick", "Clicked: $itemName")
         }
-        recyclerView.adapter = customAdapter
+        binding.recuclerView.adapter = customAdapter
     }
     companion object {
         private const val TAG = "PvzNetwork"
@@ -77,6 +76,7 @@ class ListsFragment : Fragment() {
             "PvzNetwork", "Ошибка: $requestName", exception
         )
     }
+
 }
 
 
