@@ -27,19 +27,31 @@ class StartFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-//        super.onViewCreated(view, savedInstanceState)
+        super.onViewCreated(view, savedInstanceState)
         binding.button.setOnClickListener {
-           // fragmentMan
+            val bundle = Bundle().apply {
+                putInt("pressed_button", 1)
+            }
+            val targetFragment = ListsFragment().apply {
+                arguments = bundle
+            }
             parentFragmentManager.beginTransaction()
-                .add(R.id.fragment_container, ListsFragment())
+                .add(R.id.fragment_container, targetFragment)
                 .addToBackStack(null)
                 .commit()
         }
         binding.button2.setOnClickListener {
+            val bundle = Bundle().apply {
+                putInt("pressed_button", 2)
+            }
+            val targetFragment = ListsFragment().apply {
+                arguments = bundle
+            }
             parentFragmentManager.beginTransaction()
-                .add(R.id.fragment_container, ListsFragment())
+                .add(R.id.fragment_container, targetFragment)
                 .addToBackStack(null)
                 .commit()
+
         }
     }
 

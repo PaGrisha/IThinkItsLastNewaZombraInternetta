@@ -34,10 +34,17 @@ class ListsFragment : Fragment() {
             )
         }
         binding.recuclerView.adapter = customAdapter
+        val pressedButton = arguments?.getInt("pressed_button", -1)
+        if (pressedButton == 1) {
+            loadZombrs()
+        } else if (pressedButton == 2) {
+            loadPlants()
+        } else {
+            binding.errorText?.visibility = View.VISIBLE
+            binding.errorText?.text = "Ошибка загрузки!"
+        }
 
 
-        //loadPlants()
-        loadZombrs()
     }
 
     private fun loadPlants() {
@@ -68,12 +75,14 @@ class ListsFragment : Fragment() {
         }
         binding.recuclerView.adapter = customAdapter
     }
+
     companion object {
         private const val TAG = "PvzNetwork"
     }
+
     private fun showError(requestName: String, exception: Exception) {
         Log.e(
-            "PvzNetwork", "Ошибка: $requestName", exception
+            TAG, "Ошибка: $requestName", exception
         )
     }
 
