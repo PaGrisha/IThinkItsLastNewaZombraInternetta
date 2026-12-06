@@ -66,12 +66,11 @@ class DetailedInfFragment : Fragment(R.layout.fragment_detailed_inf) {
     }
 
     private fun showZombieDetails(zombie: ZombrFromInternet) {
-        binding.textView4.text = zombie.name
-        binding.textView5.text = zombie.toughness
-        binding.textView6.text = zombie.speed
-        binding.textView7.text = zombie.stamina
-        binding.textView8.text = zombie.description
-        binding.textView9.text = zombie.image
+        binding.textView6.text = zombie.name
+        binding.textView7.text = zombie.speed
+        binding.textView8.text = zombie.stamina
+        binding.textView9.text = zombie.toughness
+        binding.textView10.text = zombie.description
 
     }
 
